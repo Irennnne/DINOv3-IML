@@ -178,6 +178,34 @@ NPROC=4 bash scripts/train.sh configs/lora_vitl_r32.yaml
 
 Checkpoints and logs are saved to `output/<config_name>/`.
 
+### Reproducibility ablations
+
+The ICLR ablation configs keep all non-target factors fixed—including the data
+protocol, effective batch size, and evaluation schedule—while changing one
+factor at a time:
+
+| Config | Question |
+|---|---|
+| `configs/ablations/a1_frozen_vitl_conv3.yaml` | How strong is the frozen DINOv3 representation? |
+| `configs/ablations/e1_no_edge_vitl_r32.yaml` | Does the edge-aware loss help? |
+| `configs/ablations/d1_lora_vitl_linear.yaml` | Is the 3-conv decoder necessary? |
+| `configs/ablations/b0_dinov3_vitl_448.yaml` | DINOv3-L at the matched 448 resolution |
+| `configs/ablations/b1_dinov2_vitl_448.yaml` | Does the gain come specifically from DINOv3? |
+
+For interruption-safe formal runs, pin IMDLBenCo to commit
+`7c4993e7cf13fdc3aa229e3e0867d4622b2e4ad7`, apply the checked-in patch, and
+enable compact checkpoints:
+
+```bash
+bash scripts/apply_imdlbenco_patch.sh /path/to/IMDLBenCo
+DINOIML_COMPACT_CHECKPOINTS=1 \
+  bash scripts/train.sh configs/ablations/e1_no_edge_vitl_r32.yaml
+```
+
+This keeps one atomic `checkpoint-latest.pth` and one
+`checkpoint-best.pth`, embeds the fully resolved config in each checkpoint,
+and restores the historical best-selection value when resuming.
+
 ---
 
 ## Model Zoo (programmatic import)

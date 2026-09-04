@@ -79,6 +79,20 @@ def to_cli_args(config: dict[str, Any], skip: set[str]) -> str:
     return " ".join(parts)
 
 
+def to_cli_lines(config: dict[str, Any], skip: set[str]) -> list[str]:
+    """Return one argv token per line for safe consumption by a shell array."""
+    parts: list[str] = []
+    for key, value in config.items():
+        if key in skip:
+            continue
+        if isinstance(value, bool):
+            if value:
+                parts.append(f"--{key}")
+        else:
+            parts.extend((f"--{key}", str(value)))
+    return parts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Resolve inherited YAML configs")
     parser.add_argument("config", help="Path to the top-level YAML config")
@@ -87,6 +101,11 @@ def main() -> None:
         "--cli-args",
         action="store_true",
         help="Print shell-escaped CLI args for train.py",
+    )
+    parser.add_argument(
+        "--cli-lines",
+        action="store_true",
+        help="Print one unescaped argv token per line for a shell array",
     )
     args = parser.parse_args()
 
@@ -101,14 +120,11 @@ def main() -> None:
         return
 
     if args.cli_args:
-        skip = {
-            "model",
-            "data_path",
-            "test_data_path",
-            "dinov3_repo_path",
-            "dinov3_weights_path",
-        }
-        print(to_cli_args(config, skip))
+        print(to_cli_args(config, set()))
+        return
+
+    if args.cli_lines:
+        print("\n".join(to_cli_lines(config, set())))
         return
 
     print(json.dumps(config, indent=2, sort_keys=True))

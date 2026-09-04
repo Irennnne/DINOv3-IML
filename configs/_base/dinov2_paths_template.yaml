@@ -1,0 +1,6 @@
+# Edit these paths for your local setup.  The DINOv2 comparison uses a
+# separate template so DINOv3-only constructor arguments are never forwarded.
+data_path: /path/to/your_train_dataset.json
+test_data_path: /path/to/your_test_datasets.json
+dinov2_repo_path: /path/to/dinov2
+dinov2_weights_path: /path/to/dinov2_vitl14_pretrain.pth

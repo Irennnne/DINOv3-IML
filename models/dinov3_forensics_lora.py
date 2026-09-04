@@ -5,13 +5,15 @@ Paper: "DINOv3 Beats Specialized Detectors: A Simple Foundation Model Baseline
         for Image Forensics"
 
 Architecture:
-  - DINOv3 ViT backbone (frozen, except LoRA matrices)
-  - LoRA injected into QKV projections of every attention block
-  - 3-conv segmentation head (the only densely-trained component)
+  - DINOv3 ViT backbone (frozen, optionally with LoRA matrices)
+  - LoRA, when enabled, is injected into QKV projections of every attention block
+  - 3-conv or linear segmentation readout
 
 Requires: torch, peft
 Optional:  imdlbenco (for training only — install with: pip install imdlbenco)
 """
+
+from pathlib import Path
 
 import torch
 import torch.nn as nn
@@ -37,6 +39,8 @@ class DINOv3ForensicsLoRA(nn.Module):
         edge_lambda: float = 20.0,
         lora_rank: int = 32,
         lora_alpha: float = 64.0,
+        adaptation: str = "lora",
+        decoder_type: str = "conv3",
     ):
         """DINOv3 with LoRA fine-tuning on backbone attention QKV layers.
 
@@ -48,10 +52,26 @@ class DINOv3ForensicsLoRA(nn.Module):
             edge_lambda: Weight for edge-aware loss term.
             lora_rank: LoRA rank r. Best results: r=32 for ViT-L (9.0M trainable params).
             lora_alpha: LoRA scaling factor alpha (typically 2*rank).
+            adaptation: ``lora`` for the released model or ``frozen`` for a
+                frozen-backbone feature baseline.
+            decoder_type: ``conv3`` for the released head or ``linear`` for a
+                single 1x1-convolution readout.
         """
         super().__init__()
         self.image_size = image_size
         self.edge_lambda = edge_lambda
+        self.adaptation = adaptation.lower()
+        self.decoder_type = decoder_type.lower()
+
+        if self.adaptation not in {"lora", "frozen"}:
+            raise ValueError(
+                f"Unsupported adaptation: {adaptation}. Choose from ['lora', 'frozen']"
+            )
+        if self.decoder_type not in {"conv3", "linear"}:
+            raise ValueError(
+                f"Unsupported decoder_type: {decoder_type}. "
+                "Choose from ['conv3', 'linear']"
+            )
 
         feat_dim_map = {
             "dinov3_vits16": 384,
@@ -65,38 +85,61 @@ class DINOv3ForensicsLoRA(nn.Module):
                 f"Choose from {list(feat_dim_map.keys())}"
             )
 
-        # Load DINOv3 backbone via torch.hub (local source)
+        # Build the architecture from the pinned local repository, then read the
+        # locked checkpoint path ourselves.  Passing a local path as ``weights``
+        # to the upstream hub entrypoint routes through
+        # ``load_state_dict_from_url(file://...)`` and can silently reuse a
+        # same-named file in TORCH_HOME instead of consuming this exact file.
+        weights_path = Path(dinov3_weights_path).expanduser().resolve()
+        if not weights_path.is_file():
+            raise FileNotFoundError(f"DINOv3 weights not found: {weights_path}")
         self.backbone = torch.hub.load(
             dinov3_repo_path,
             dinov3_model_type,
             source="local",
-            weights=dinov3_weights_path,
+            pretrained=False,
         )
-
-        # Inject LoRA into all QKV attention projections
-        lora_config = LoraConfig(
-            r=lora_rank,
-            lora_alpha=lora_alpha,
-            target_modules=["qkv"],
-            lora_dropout=0.0,
-            bias="none",
+        backbone_state = torch.load(
+            weights_path,
+            map_location="cpu",
+            weights_only=True,
         )
-        self.backbone = inject_adapter_in_model(lora_config, self.backbone)
+        self.backbone.load_state_dict(backbone_state, strict=True)
 
-        # Freeze all backbone parameters except LoRA matrices
+        # Freeze the pretrained backbone.  The released configuration then
+        # injects trainable LoRA matrices into all QKV projections; the
+        # ``frozen`` ablation deliberately leaves the backbone untouched.
         for name, param in self.backbone.named_parameters():
-            param.requires_grad = "lora_" in name
+            param.requires_grad = False
 
-        # Lightweight segmentation head: feat_dim → feat_dim/2 → feat_dim/4 → 1
-        self.seg_head = nn.Sequential(
-            nn.Conv2d(self.feat_dim, self.feat_dim // 2, 3, padding=1),
-            nn.BatchNorm2d(self.feat_dim // 2),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(self.feat_dim // 2, self.feat_dim // 4, 3, padding=1),
-            nn.BatchNorm2d(self.feat_dim // 4),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(self.feat_dim // 4, 1, 1),
-        )
+        if self.adaptation == "lora":
+            if lora_rank <= 0:
+                raise ValueError("lora_rank must be positive when adaptation='lora'")
+            lora_config = LoraConfig(
+                r=lora_rank,
+                lora_alpha=lora_alpha,
+                target_modules=["qkv"],
+                lora_dropout=0.0,
+                bias="none",
+            )
+            self.backbone = inject_adapter_in_model(lora_config, self.backbone)
+            for name, param in self.backbone.named_parameters():
+                param.requires_grad = "lora_" in name
+
+        if self.decoder_type == "conv3":
+            # Released head: feat_dim → feat_dim/2 → feat_dim/4 → 1.
+            self.seg_head = nn.Sequential(
+                nn.Conv2d(self.feat_dim, self.feat_dim // 2, 3, padding=1),
+                nn.BatchNorm2d(self.feat_dim // 2),
+                nn.ReLU(inplace=True),
+                nn.Conv2d(self.feat_dim // 2, self.feat_dim // 4, 3, padding=1),
+                nn.BatchNorm2d(self.feat_dim // 4),
+                nn.ReLU(inplace=True),
+                nn.Conv2d(self.feat_dim // 4, 1, 1),
+            )
+        else:
+            # Strict linear probe over the final normalized patch tokens.
+            self.seg_head = nn.Sequential(nn.Conv2d(self.feat_dim, 1, 1))
 
         self.BCE_loss = nn.BCEWithLogitsLoss()
         self._init_seg_head()
@@ -110,6 +153,13 @@ class DINOv3ForensicsLoRA(nn.Module):
             elif isinstance(m, nn.BatchNorm2d):
                 nn.init.constant_(m.weight, 1)
                 nn.init.constant_(m.bias, 0)
+
+    def train(self, mode: bool = True):
+        """Keep the backbone deterministic in the frozen-feature ablation."""
+        super().train(mode)
+        if self.adaptation == "frozen":
+            self.backbone.eval()
+        return self
 
     def predict(self, image: torch.Tensor) -> torch.Tensor:
         """Inference only — returns sigmoid probability mask (B, 1, H, W)."""
@@ -157,7 +207,7 @@ class DINOv3ForensicsLoRA(nn.Module):
         combined_loss = predict_loss
         edge_loss = torch.tensor(0.0, device=image.device)
 
-        if edge_mask is not None:
+        if edge_mask is not None and self.edge_lambda != 0:
             edge_loss = F.binary_cross_entropy_with_logits(
                 input=logits, target=mask, weight=edge_mask,
             ) * self.edge_lambda

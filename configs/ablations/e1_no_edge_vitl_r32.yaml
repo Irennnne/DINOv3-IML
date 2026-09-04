@@ -1,0 +1,13 @@
+# E1: remove the edge-aware term from the released A0 recipe.
+base_configs:
+  - ../_base/paths_template.yaml
+  - ../_base/lora_common.yaml
+
+dinov3_model_type: dinov3_vitl16
+dinov3_weights_path: /path/to/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+lora_rank: 32
+lora_alpha: 64
+adaptation: lora
+decoder_type: conv3
+edge_lambda: 0.0
+batch_size: 24

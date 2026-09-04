@@ -1,0 +1,12 @@
+# B1: matched DINOv2-L/14 predecessor control at 448 pixels.
+base_configs:
+  - ../_base/dinov2_paths_template.yaml
+  - ../_base/lora_common.yaml
+
+model: DINOv2ForensicsLoRA
+dinov2_model_type: dinov2_vitl14
+image_size: 448
+lora_rank: 32
+lora_alpha: 64
+decoder_type: conv3
+batch_size: 24

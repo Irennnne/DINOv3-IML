@@ -12,3 +12,5 @@ if_resizing: true
 edge_mask_width: 7
 test_period: 4
 test_batch_size: 64
+seed: 42
+if_not_amp: false
