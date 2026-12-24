@@ -3,11 +3,11 @@
   <a href="https://openreview.net/forum?id=0t8YwHS01y"><img src="assets/dinov3-iml.svg" width="100%" alt="DINOv3-IML · Image Manipulation Localization · Accepted at ICLR 2027"></a>
 </p>
 
-<h2 align="center">DINOv3 Beats Specialized Detectors:<br>Revisiting Image Manipulation Localization<br>from a Foundation Model Perspective</h2>
+<h2 align="center">[ICLR 2027] DINOv3 Beats Specialized Detectors:<br>Revisiting Image Manipulation Localization<br>from a Foundation Model Perspective</h2>
 
 <p align="center">
   <a href="https://irennnne.github.io/">Jieming&nbsp;Yu</a><sup>*</sup> &nbsp;·&nbsp; Xiaochen&nbsp;Ma<sup>*</sup> &nbsp;·&nbsp; Leong&nbsp;Chit&nbsp;Jeff&nbsp;Kwan &nbsp;·&nbsp; Albert&nbsp;Chung<br>
-  <strong>ICLR 2027</strong> &nbsp;·&nbsp; <sup>*</sup> Equal contribution
+  <sup>*</sup> Equal contribution
 </p>
 
 <p align="center">
