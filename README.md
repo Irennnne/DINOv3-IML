@@ -6,7 +6,10 @@
 <h2 align="center">[ICLR 2027] DINOv3 Beats Specialized Detectors:<br>Revisiting Image Manipulation Localization<br>from a Foundation Model Perspective</h2>
 
 <p align="center">
-  <a href="https://irennnne.github.io/">Jieming&nbsp;Yu</a><sup>*</sup> &nbsp;·&nbsp; Xiaochen&nbsp;Ma<sup>*</sup> &nbsp;·&nbsp; Leong&nbsp;Chit&nbsp;Jeff&nbsp;Kwan &nbsp;·&nbsp; Albert&nbsp;Chung<br>
+  <a href="https://irennnne.github.io/">Jieming&nbsp;Yu</a><sup>*</sup> &nbsp;·&nbsp;
+  <a href="https://ma.xiaochen.world/">Xiaochen&nbsp;Ma</a><sup>*</sup> &nbsp;·&nbsp;
+  <a href="https://github.com/LCJKwan">Leong&nbsp;Chit&nbsp;Jeff&nbsp;Kwan</a> &nbsp;·&nbsp;
+  <a href="https://cse.hkust.edu.hk/~achung/">Albert&nbsp;Chung</a><br>
   <sup>*</sup> Equal contribution
 </p>
 
