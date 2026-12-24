@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="312" viewBox="0 0 1200 312" role="img" aria-labelledby="title desc">
+  <title id="title">DINOv3-IML · ICLR 2027</title>
+  <desc id="desc">Image Manipulation Localization. A scan reveals the mask of a pixel art penguin.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".55">
+      <stop stop-color="#0b142b"/>
+      <stop offset=".58" stop-color="#102842"/>
+      <stop offset="1" stop-color="#07353f"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#36ffd0" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#3af9db" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop offset=".36" stop-color="white" stop-opacity="0"/>
+      <stop offset=".8" stop-color="white"/>
+    </linearGradient>
+    <mask id="right"><rect width="1200" height="312" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="30" height="30" x="10" y="6" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#a6faff" stroke-opacity=".23"/>
+      <path d="M0 2V0H2" fill="none" stroke="#c0fffa" stroke-opacity=".56"/>
+    </pattern>
+    <pattern id="cells" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path fill="#6effce" d="M0 0h.94v.94H0z"/>
+    </pattern>
+    <path id="bird" d="M7 0h7v1h2v1h1v2h1v5h1v1h1v1h1v2h1v2h-2v-1h-2v4h-1v1h-1v1h2v2h-7v-2H9v2H2v-2h2v-1H3v-2H2v-5H1v-1H0v-1h-1V8h-1V6h2v1h2v1h1V5h1V3h1V2h1V1h1z"/>
+    <clipPath id="reveal"><rect class="sweep" x="990" width="400" height="312"/></clipPath>
+    <linearGradient id="beam">
+      <stop stop-color="#afffea" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#afffea" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#afffea" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .sweep { animation: scan 8s ease-in-out infinite }
+        @keyframes scan {
+          0%, 100% { transform: translateX(0) }
+          23%, 33% { transform: translateX(88px) }
+          70%, 78% { transform: translateX(-188px) }
+        }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="312" rx="20" fill="url(#sky)"/>
+  <ellipse cx="945" cy="158" rx="360" ry="250" fill="url(#light)"/>
+  <rect width="1200" height="312" rx="20" fill="url(#grid)" mask="url(#right)"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <rect x="62" y="51" width="192" height="44" rx="8" fill="#73ffcf"/>
+    <path d="m89 59 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#0b2034"/>
+    <text x="112" y="82" font-size="26" font-weight="700" fill="#0b2034">ICLR 2027</text>
+    <text x="276" y="81" font-size="21" font-weight="600" letter-spacing="4" fill="#8ff6dd">ACCEPTED</text>
+    <text x="56" y="199" font-size="116" font-weight="700" letter-spacing="-3" fill="#f5faff">DINOv3<tspan fill="#73ffcf">-IML</tspan></text>
+    <text x="63" y="255" font-size="34" letter-spacing=".2" fill="#d2e3f3">Image Manipulation Localization</text>
+  </g>
+
+  <g fill="#87ffdf" opacity=".55">
+    <path d="M730 66h12v12h-12zM700 96h7v7h-7zM760 126h8v8h-8zM730 216h20v20h-20zM760 246h7v7h-7z"/>
+    <path d="M1120 66h16v16h-16zM1150 96h7v7h-7zM1120 186h9v9h-9zM1150 246h14v14h-14z"/>
+  </g>
+  <path d="M820 36h-30v30m0 180v30h30m240 0h30v-30m0-180V36h-30" stroke="#c4fff5" stroke-width="4" fill="none"/>
+  <g transform="translate(840 46) scale(10)">
+    <use xlink:href="#bird" fill="#0b172e" stroke="#76ffe0" stroke-width=".35"/>
+    <path fill="#274365" d="M7 1h6v1H7v1H6v1H5V3h1V2h1zM-1 7h1v1h2v1h1v1H1V9H0V8h-1zM3 13h1v4H3z"/>
+    <path fill="#f2f9ff" d="M7 4h3v1h2V4h3v1h1v4h-1v1h1v2h1v5h-1v1h-2v1H7v-1H5v-2H4v-4h1v-2h1V9H5V6h1V5h1z"/>
+    <path fill="#bcd7ed" d="M4 14h1v2h1v1h2v1h6v1H7v-1H5v-2H4z"/>
+    <path fill="#09152a" d="M7 6h2v2H7zM13 6h2v2h-2z"/>
+    <path fill="#ffb54e" d="M9 8h4v1h-1v1h-2V9H9zM4 20h5v2H2v-1h2zM11 20h5v1h2v1h-7z"/>
+  </g>
+  <g clip-path="url(#reveal)">
+    <use xlink:href="#bird" transform="translate(840 46) scale(10)" fill="#126661"/>
+    <use xlink:href="#bird" transform="translate(840 46) scale(10)" fill="url(#cells)"/>
+  </g>
+  <g class="sweep">
+    <rect x="974" y="26" width="32" height="260" fill="url(#beam)"/>
+    <path d="M990 26v260" stroke="#f0fffa" stroke-width="3"/>
+    <path d="M981 21h18l-9 10zM981 291h18l-9-10z" fill="#fff"/>
+  </g>
+</svg>
