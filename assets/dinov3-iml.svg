@@ -24,6 +24,10 @@
     <pattern id="cells" width="1" height="1" patternUnits="userSpaceOnUse">
       <path fill="#6effce" d="M0 0h.94v.94H0z"/>
     </pattern>
+    <path id="glyph-round" d="M1 0h5v1h1v7H6v1H1V8H0V1h1zM2 1.5v6h3v-6z"/>
+    <path id="glyph-two" d="M1 0h5v1h1v3H6v1H4.5v1H3v1H2v.5h5V9H0V6h1V5h1.5V4H4V3h1V1.5H2V3H0V1h1z"/>
+    <path id="glyph-i" d="M0 0h6v1.5H4v6h2V9H0V7.5h2v-6H0z"/>
+    <path id="glyph-l" d="M0 0h2v7.5h5V9H0z"/>
     <path id="bird" d="M7 0h7v1h2v1h1v2h1v5h1v1h1v1h1v2h1v2h-2v-1h-2v4h-1v1h-1v1h2v2h-7v-2H9v2H2v-2h2v-1H3v-2H2v-5H1v-1H0v-1h-1V8h-1V6h2v1h2v1h1V5h1V3h1V2h1V1h1z"/>
     <clipPath id="reveal"><rect class="sweep" x="990" width="400" height="312"/></clipPath>
     <linearGradient id="beam">
@@ -46,13 +50,30 @@
   <rect width="1200" height="312" rx="20" fill="url(#sky)"/>
   <ellipse cx="945" cy="158" rx="360" ry="250" fill="url(#light)"/>
   <rect width="1200" height="312" rx="20" fill="url(#grid)" mask="url(#right)"/>
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
-    <rect x="62" y="51" width="192" height="44" rx="8" fill="#73ffcf"/>
-    <path d="m89 59 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#0b2034"/>
-    <text x="112" y="82" font-size="26" font-weight="700" fill="#0b2034">ICLR 2027</text>
-    <text x="276" y="81" font-size="21" font-weight="600" letter-spacing="4" fill="#8ff6dd">ACCEPTED</text>
-    <text x="56" y="199" font-size="116" font-weight="700" letter-spacing="-3" fill="#f5faff">DINOv3<tspan fill="#73ffcf">-IML</tspan></text>
-    <text x="63" y="255" font-size="34" letter-spacing=".2" fill="#d2e3f3">Image Manipulation Localization</text>
+  <g transform="translate(65 38)">
+    <g transform="scale(7.65)" fill="#ffc260" fill-rule="evenodd" aria-label="ICLR 2027">
+      <use transform="translate(0)" xlink:href="#glyph-i"/>
+      <path transform="translate(7.5)" d="M1 0h5v1h1v2H5V1.5H2v6h3V6h2v2H6v1H1V8H0V1h1z"/>
+      <use transform="translate(16)" xlink:href="#glyph-l"/>
+      <path transform="translate(24.5)" d="M0 0h6v1h1v3.5H6v1H5v.5h1v1h1v2H5V7.5H4V6H3V5.5H2V9H0zM2 1.5V4h3V1.5z"/>
+      <use transform="translate(37)" xlink:href="#glyph-two"/>
+      <use transform="translate(45.5)" xlink:href="#glyph-round"/>
+      <use transform="translate(54)" xlink:href="#glyph-two"/>
+      <path transform="translate(62.5)" d="M0 0h7v3H6v1.5H5V6H4v3H2V6h1V4.5h1V3h1V1.5H0z"/>
+    </g>
+    <g transform="translate(0 100) scale(7.65)" fill="#f5faff" fill-rule="evenodd" aria-label="DINOv3-IML">
+      <path transform="translate(0)" d="M0 0h5v1h1v1h1v5H6v1H5v1H0zM2 1.5v6h2v-1h1v-4H4v-1z"/>
+      <use transform="translate(8.5)" xlink:href="#glyph-i"/>
+      <path transform="translate(16)" d="M0 0h2v1.5h1V3h1v1.5h1V0h2v9H5V7.5H4V6H3V4.5H2V9H0z"/>
+      <use transform="translate(24.5)" xlink:href="#glyph-round"/>
+      <path transform="translate(33)" d="M0 2.5h2V6h1v1h1V6h1V2.5h2V6H6v1.5H5V9H2V7.5H1V6H0z"/>
+      <path transform="translate(41.5)" d="M1 0h5v1h1v3H6v1h1v3H6v1H1V8H0V6.5h2v1h3V5.25H2.5v-1.5H5V1.5H2v1H0V1h1z"/>
+      <path transform="translate(50)" d="M0 4h5v1.5H0z"/>
+      <use transform="translate(56.5)" xlink:href="#glyph-i"/>
+      <path transform="translate(64)" d="M0 0h2v1h1v1.5h1V1h1V0h2v9H5V4H4v2H3V4H2v5H0z"/>
+      <use transform="translate(72.5)" xlink:href="#glyph-l"/>
+    </g>
+    <text x="0" y="228" font-size="32" font-family="Menlo, Consolas, monospace" fill="#d1e5ef">Image Manipulation Localization</text>
   </g>
 
   <g fill="#87ffdf" opacity=".55">
